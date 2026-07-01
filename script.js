@@ -7,33 +7,21 @@ class Point3D {
     const r = (a * Math.PI) / 180;
     const c = Math.cos(r);
     const s = Math.sin(r);
-    return new Point3D(
-      this.x,
-      this.y * c - this.z * s,
-      this.y * s + this.z * c
-    );
+    return new Point3D(this.x, this.y * c - this.z * s, this.y * s + this.z * c);
   }
 
   rotateY(a) {
     const r = (a * Math.PI) / 180;
     const c = Math.cos(r);
     const s = Math.sin(r);
-    return new Point3D(
-      this.z * s + this.x * c,
-      this.y,
-      this.z * c - this.x * s
-    );
+    return new Point3D(this.z * s + this.x * c, this.y, this.z * c - this.x * s);
   }
 
   rotateZ(a) {
     const r = (a * Math.PI) / 180;
     const c = Math.cos(r);
     const s = Math.sin(r);
-    return new Point3D(
-      this.x * c - this.y * s,
-      this.x * s + this.y * c,
-      this.z
-    );
+    return new Point3D(this.x * c - this.y * s, this.x * s + this.y * c, this.z);
   }
 
   project(w, h, fov, dist) {
@@ -85,10 +73,7 @@ const main = () => {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     const projected = vertices.map(v =>
-      v
-        .rotateX(angle)
-        .rotateY(angle)
-        .project(canvas.width, canvas.height, 200, 4)
+      v.rotateX(angle).rotateY(angle).project(canvas.width, canvas.height, 200, 4)
     );
 
     const depth = faces
